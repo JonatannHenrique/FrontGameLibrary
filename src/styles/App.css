@@ -1,0 +1,117 @@
+.app-header {
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  border-bottom: 2px solid var(--steam-blue);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  background: linear-gradient(135deg, var(--steam-blue) 0%, var(--steam-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: var(--hover-bg);
+  color: var(--steam-blue);
+  border-color: var(--steam-blue);
+}
+
+.nav-btn.active {
+  background: var(--steam-blue);
+  color: white;
+  border-color: var(--steam-blue);
+  box-shadow: 0 2px 8px rgba(0, 160, 233, 0.3);
+}
+
+.nav-btn.admin {
+  margin-left: auto;
+  background: rgba(255, 107, 53, 0.1);
+  border-color: var(--steam-orange);
+  color: var(--steam-orange);
+}
+
+.nav-btn.admin:hover {
+  background: var(--steam-orange);
+  color: white;
+  border-color: var(--steam-orange);
+}
+
+.nav-btn.admin.active {
+  background: var(--steam-orange);
+  color: white;
+  border-color: var(--steam-orange);
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+}
+
+.app-main {
+  min-height: calc(100vh - 70px);
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+    padding: 12px 15px;
+  }
+
+  .app-title {
+    font-size: 18px;
+    width: 100%;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-btn.admin {
+    margin-left: 0;
+  }
+}

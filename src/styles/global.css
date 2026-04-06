@@ -1,0 +1,60 @@
+/* Global Styles */
+:root {
+  --primary-dark: #1b2838;
+  --secondary-dark: #0c1116;
+  --steam-blue: #00a0e9;
+  --steam-green: #1fa755;
+  --steam-orange: #ff6b35;
+  --text-primary: #ffffff;
+  --text-secondary: #b0bec5;
+  --border-color: #4f5f7f;
+  --hover-bg: #2a3f55;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--primary-dark) 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--primary-dark);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+input,
+textarea {
+  font-family: inherit;
+  background: var(--secondary-dark);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--steam-blue);
+  box-shadow: 0 0 8px rgba(0, 160, 233, 0.3);
+}
