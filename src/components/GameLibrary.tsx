@@ -113,7 +113,6 @@ export const GameLibrary: React.FC = () => {
     setShowForm(false);
     setEditingGame(null);
 
-    // Auto-reload games from API after save to confirm DB persistence
     setTimeout(() => {
       console.log('🔄 Auto-reloading games from API to verify persistence...');
       loadGames();

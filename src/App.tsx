@@ -22,7 +22,6 @@ function App() {
   const [libraryRefresh, setLibraryRefresh] = useState(0);
 
   const handleGameAdded = () => {
-    // Trigger refresh of MyLibrary when a game is added
     console.log('🔄 Triggering My Library refresh...');
     setLibraryRefresh((prev) => prev + 1);
   };

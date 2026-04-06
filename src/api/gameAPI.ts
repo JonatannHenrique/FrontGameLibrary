@@ -5,7 +5,6 @@ import axios from 'axios';
 import type { AxiosInstance } from 'axios';
 import type { Game, CreateGameDto, Genre } from '../types';
 
-// API is served at the root path from GameLibraryApi (Swagger shows /games routes)
 const API_BASE_URL = 'https://localhost:7043';
 
 const axiosInstance: AxiosInstance = axios.create({
@@ -16,7 +15,6 @@ const axiosInstance: AxiosInstance = axios.create({
 });
 
 export const gameAPI = {
-  // Get all games
   getAllGames: async (): Promise<Game[]> => {
     try {
       const response = await axiosInstance.get<Game[]>('/games');
@@ -27,7 +25,6 @@ export const gameAPI = {
     }
   },
 
-  // Get all genres
   getAllGenres: async (): Promise<Genre[]> => {
     try {
       const response = await axiosInstance.get<Genre[]>('/genres');
@@ -38,7 +35,6 @@ export const gameAPI = {
     }
   },
 
-  // Get a single game by ID
   getGameById: async (id: number): Promise<Game> => {
     try {
       console.log(`📥 [GET /games/${id}]`);
@@ -51,7 +47,6 @@ export const gameAPI = {
     }
   },
 
-  // Create a new game
   createGame: async (game: CreateGameDto): Promise<Game> => {
     try {
       const response = await axiosInstance.post<Game>('/games', game);
@@ -62,7 +57,6 @@ export const gameAPI = {
     }
   },
 
-  // Update a game
   updateGame: async (id: number, game: CreateGameDto): Promise<void> => {
     try {
       console.log(`📤 [PUT /games/${id}]`, game);
@@ -74,7 +68,6 @@ export const gameAPI = {
     }
   },
 
-  // Delete a game
   deleteGame: async (id: number): Promise<void> => {
     try {
       await axiosInstance.delete(`/games/${id}`);

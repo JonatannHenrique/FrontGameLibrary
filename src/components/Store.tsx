@@ -27,9 +27,8 @@ export const Store: React.FC<StoreProps> = ({ onGameAdded }) => {
       setError(null);
       const data = await gameAPI.getAllGames();
       
-      // Merge local covers
       const localCovers = getLocalCoverUrls();
-      const merged = data.map((game) => ({
+      const merged = data.map((game) => ({ 
         ...game,
         coverUrl: localCovers[game.id] || game.coverUrl,
       }));
@@ -158,7 +157,6 @@ export const Store: React.FC<StoreProps> = ({ onGameAdded }) => {
   );
 };
 
-// Local storage helpers
 const MY_LIBRARY_STORAGE_KEY = 'myLibraryGameIds';
 const LOCAL_COVER_STORAGE_KEY = 'gameCoverUrls';
 

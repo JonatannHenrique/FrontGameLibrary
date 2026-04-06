@@ -42,7 +42,6 @@ export const Profile: React.FC = () => {
       const allGames = await gameAPI.getAllGames();
       const myGamesList = allGames.filter((g) => myIds.includes(g.id));
       
-      // Calculate stats
       const totalSpent = myGamesList.reduce((sum, g) => sum + g.price, 0);
       
       const genreFreq: Record<string, number> = {};

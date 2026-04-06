@@ -27,7 +27,6 @@ export const AddGameForm: React.FC<AddGameFormProps> = ({ onGameSaved, onClose, 
         if (Array.isArray(data) && data.length > 0) {
           setGenres(data);
         } else {
-          // Fallback com IDs CORRETOS do banco de dados
           setGenres([
             { id: 2, name: 'Ação' },
             { id: 3, name: 'Aventura' },
@@ -134,7 +133,6 @@ export const AddGameForm: React.FC<AddGameFormProps> = ({ onGameSaved, onClose, 
         await gameAPI.updateGame(initialGame.id, submitData);
         console.log('✅ API call successful');
 
-        // Revalidate from API to confirm persistence
         const refreshedGame = await gameAPI.getGameById(initialGame.id);
         console.log('🔄 Refreshed game from DB:', refreshedGame);
 
@@ -187,7 +185,6 @@ export const AddGameForm: React.FC<AddGameFormProps> = ({ onGameSaved, onClose, 
         onGameSaved(createdGame);
       }
 
-      // Auto close after 2 seconds on success
       setTimeout(() => {
         if (syncStatus?.type === 'success') {
           onClose();
